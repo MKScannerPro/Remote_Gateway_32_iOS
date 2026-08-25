@@ -453,28 +453,28 @@ PODS:
     - MJRefresh (~> 3.7.5)
     - MKBaseModuleLibrary
     - MKCustomUIModule/View/MKTextField
-  - MKIotCloudManager (0.0.12):
-    - MKIotCloudManager/SDK (= 0.0.12)
-    - MKIotCloudManager/View (= 0.0.12)
-  - MKIotCloudManager/SDK (0.0.12):
-    - MKIotCloudManager/SDK/Config (= 0.0.12)
-    - MKIotCloudManager/SDK/MKNetwork (= 0.0.12)
-    - MKIotCloudManager/SDK/NetworkService (= 0.0.12)
-  - MKIotCloudManager/SDK/Config (0.0.12)
-  - MKIotCloudManager/SDK/MKNetwork (0.0.12):
+  - MKIotCloudManager (0.0.13):
+    - MKIotCloudManager/SDK (= 0.0.13)
+    - MKIotCloudManager/View (= 0.0.13)
+  - MKIotCloudManager/SDK (0.0.13):
+    - MKIotCloudManager/SDK/Config (= 0.0.13)
+    - MKIotCloudManager/SDK/MKNetwork (= 0.0.13)
+    - MKIotCloudManager/SDK/NetworkService (= 0.0.13)
+  - MKIotCloudManager/SDK/Config (0.0.13)
+  - MKIotCloudManager/SDK/MKNetwork (0.0.13):
     - MKBaseModuleLibrary
     - MKIotCloudManager/SDK/Config
-  - MKIotCloudManager/SDK/NetworkService (0.0.12):
+  - MKIotCloudManager/SDK/NetworkService (0.0.13):
     - MKBaseModuleLibrary
     - MKIotCloudManager/SDK/Config
     - MKIotCloudManager/SDK/MKNetwork
-  - MKIotCloudManager/View (0.0.12):
-    - MKIotCloudManager/View/AccountLoginAlertView (= 0.0.12)
-    - MKIotCloudManager/View/ExitAccountAlertView (= 0.0.12)
-  - MKIotCloudManager/View/AccountLoginAlertView (0.0.12):
+  - MKIotCloudManager/View (0.0.13):
+    - MKIotCloudManager/View/AccountLoginAlertView (= 0.0.13)
+    - MKIotCloudManager/View/ExitAccountAlertView (= 0.0.13)
+  - MKIotCloudManager/View/AccountLoginAlertView (0.0.13):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-  - MKIotCloudManager/View/ExitAccountAlertView (0.0.12):
+  - MKIotCloudManager/View/ExitAccountAlertView (0.0.13):
     - MKBaseModuleLibrary
     - MKCustomUIModule
   - MKRemoteGateway (0.0.2):
@@ -581,12 +581,12 @@ SPEC CHECKSUMS:
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKBaseMQTTModule: 6a934ccf507e0eb807ef8f8a74dacd5d60216834
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
-  MKIotCloudManager: 241bd4bb7fae48e6b031c69a40c26637aabe67be
-  MKRemoteGateway: 62b618a3bfe867ee43a627da3c633917ed5aa05c
+  MKIotCloudManager: 42c48390291e8293df22a8b16f6781fb634ac2ac
+  MKRemoteGateway: eb68001df2184a4f7679a974e5741d0bff7bc777
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
 
-PODFILE CHECKSUM: 1c23b6d37ff6b9bb846f06fc4ebbe20f97b6c45f
+PODFILE CHECKSUM: 6b38c55ee99d5ef59ee6f2fbd90f863fe28c9769
 
 COCOAPODS: 1.16.2
