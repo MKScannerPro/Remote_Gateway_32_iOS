@@ -18,10 +18,9 @@
 #import "MKHudManager.h"
 #import "MKCustomUIAdopter.h"
 
-#import "MKIoTCloudExitAccountAlert.h"
+#import <MKIotDMApp/MKIDMLoginManager.h>
 
-#import "MKRGUserLoginManager.h"
-#import "MKRGNetworkService.h"
+#import "MKRGCreatScannerProDeviceModel.h"
 
 #import "MKRGSyncDeviceCell.h"
 
@@ -49,9 +48,10 @@ MKRGSyncDeviceCellDelegate>
 
 #pragma mark - super method
 - (void)rightButtonMethod {
-    MKIoTCloudExitAccountAlert *alert = [[MKIoTCloudExitAccountAlert alloc] init];
-    [alert showWithAccount:[MKRGUserLoginManager shared].username completeBlock:^{
-        [[MKRGUserLoginManager shared] syncLoginDataWithHome:[MKRGUserLoginManager shared].isHome username:[MKRGUserLoginManager shared].username password:@""];
+    @weakify(self);
+    [[MKIDMLoginManager sharedManager] showExitAlertFromViewController:self
+                                                            completion:^{
+        @strongify(self);
         [self.navigationController popViewControllerAnimated:YES];
     }];
 }
@@ -84,32 +84,51 @@ MKRGSyncDeviceCellDelegate>
 - (void)syncButtonPressed {
     NSMutableArray *uploadList = [NSMutableArray array];
     for (MKRGSyncDeviceCellModel *cellModel in self.dataList) {
-        if (cellModel.selected) {
-            MKRGCreatScannerProDeviceModel *uploadModel = [[MKRGCreatScannerProDeviceModel alloc] init];
-            if ([cellModel.deviceType isEqualToString:@"10"]) {
-                uploadModel.deviceType = 2;
-            }else if ([cellModel.deviceType isEqualToString:@"20"]) {
-                uploadModel.deviceType = 0;
-            }else if ([cellModel.deviceType isEqualToString:@"30"]) {
-                uploadModel.deviceType = 1;
-            }
-            uploadModel.macAddress = cellModel.macAddress;
-            uploadModel.macName = cellModel.deviceName;
-            uploadModel.lastWillTopic = cellModel.lwtTopic;
-            uploadModel.publishTopic = cellModel.publishedTopic;
-            uploadModel.subscribeTopic = cellModel.subscribedTopic;
-            [uploadList addObject:uploadModel];
+        if (!cellModel.selected) {
+            continue;
         }
+        MKRGCreatScannerProDeviceModel *uploadModel = [[MKRGCreatScannerProDeviceModel alloc] init];
+        // 保留 deviceType 映射
+        if ([cellModel.deviceType isEqualToString:@"10"]) {
+            uploadModel.deviceType = 2;
+        } else if ([cellModel.deviceType isEqualToString:@"20"]) {
+            uploadModel.deviceType = 0;
+        } else if ([cellModel.deviceType isEqualToString:@"30"]) {
+            uploadModel.deviceType = 1;
+        }
+        uploadModel.macAddress = cellModel.macAddress;
+        uploadModel.macName = cellModel.deviceName;
+        uploadModel.lastWillTopic = cellModel.lwtTopic;
+        uploadModel.publishTopic = cellModel.publishedTopic;
+        uploadModel.subscribeTopic = cellModel.subscribedTopic;
+        [uploadList addObject:uploadModel];
     }
+
     if (uploadList.count == 0) {
         [self.view showCentralToast:@"Add devices first"];
         return;
     }
+
+    // 逐个校验参数
+    NSMutableArray *paramsList = [NSMutableArray array];
+    for (MKRGCreatScannerProDeviceModel *model in uploadList) {
+        NSDictionary *params = [model params];
+        if (ValidStr(params[@"error"])) {
+            [self.view showCentralToast:params[@"error"]];
+            return;
+        }
+        [paramsList addObject:params];
+    }
+
     [[MKHudManager share] showHUDWithTitle:@"Loading..." inView:self.view isPenetration:NO];
-    [[MKRGNetworkService share] addScannerProDevicesToCloud:uploadList isHome:[MKRGUserLoginManager shared].isHome token:self.token sucBlock:^(id returnData) {
+    // 自动拼接 baseURL、自动携带 token，环境由 MKIDMEnvironmentManager 统一管理
+    [[MKIDMLoginManager sharedManager] postWithPath:@"/mqtt/mqttGateway/batchAdd"
+                                             params:paramsList
+                                           sucBlock:^(id returnData) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:@"Sync success"];
-    } failBlock:^(NSError *error) {
+    }
+                                          failBlock:^(NSError *error) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:error.userInfo[@"errorInfo"]];
     }];
@@ -117,6 +136,9 @@ MKRGSyncDeviceCellDelegate>
 
 #pragma mark - loadSections
 - (void)loadDataSections {
+    // 防止重复添加
+    [self.dataList removeAllObjects];
+
     for (NSInteger i = 0; i < self.deviceList.count; i ++) {
         MKRGDeviceModel *device = self.deviceList[i];
         MKRGSyncDeviceCellModel *cellModel = [[MKRGSyncDeviceCellModel alloc] init];

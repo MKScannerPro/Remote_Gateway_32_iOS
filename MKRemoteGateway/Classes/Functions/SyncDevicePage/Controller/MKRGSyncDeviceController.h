@@ -15,8 +15,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, strong)NSArray <MKRGDeviceModel *>*deviceList;
 
-@property (nonatomic, copy)NSString *token;
-
 @end
 
 NS_ASSUME_NONNULL_END

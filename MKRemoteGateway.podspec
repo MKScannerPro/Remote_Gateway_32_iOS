@@ -64,12 +64,6 @@ TODO: Add long description of the pod here.
     
   end
   
-  # ========== 登录管理 ==========
-  s.subspec 'LoginManager' do |ss|
-    ss.source_files = 'MKRemoteGateway/Classes/LoginManager/**/*.{h,m}'
-    ss.dependency 'MKIotCloudManager'
-  end
-  
   # ========== 完整功能层（包含所有页面）==========
   s.subspec 'Functions' do |ss|
     ss.source_files = 'MKRemoteGateway/Classes/Functions/**/*.{h,m}'
@@ -78,7 +72,7 @@ TODO: Add long description of the pod here.
     ss.dependency 'MKRemoteGateway/Expand'
     ss.dependency 'MKRemoteGateway/CTMediator'
     ss.dependency 'MKRemoteGateway/DeviceModel'
-    ss.dependency 'MKRemoteGateway/LoginManager'
+    ss.dependency 'MKIotDMApp/LoginManager'
   end
   
 end
