@@ -6,7 +6,8 @@
 //  Copyright © 2025 aadyx2007@163.com. All rights reserved.
 //
 
-#import <MKBaseModuleLibrary/MKBaseCell.h>
+#import <UIKit/UIKit.h>
+#import "MKBaseCell.h"
 
 #import "MKRGDeviceModel.h"
 

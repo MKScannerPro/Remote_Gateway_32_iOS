@@ -19,9 +19,9 @@
 #import "MKCustomUIAdopter.h"
 #import "MKAlertView.h"
 
-#import <MKIotDMApp/MKIDMLoginManager.h>
+#import "MKIDMLoginManager.h"
 
-#import "MKNetworkManager.h"
+#import "NetworkManager/MKNetworkManager.h"
 
 #import "MKRGDeviceModeManager.h"
 #import "MKRGDeviceModel.h"

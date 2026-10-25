@@ -18,7 +18,7 @@
 #import "MKHudManager.h"
 #import "MKCustomUIAdopter.h"
 
-#import <MKIotDMApp/MKIDMLoginManager.h>
+#import "MKIDMLoginManager.h"
 
 #import "MKRGCreatScannerProDeviceModel.h"
 
