@@ -1,0 +1,1 @@
+../Functions/SettingPages/NormalSettings/ResetByButtonPage/Controller/MKRGResetByButtonController.h

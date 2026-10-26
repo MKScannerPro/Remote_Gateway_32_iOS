@@ -1,0 +1,1 @@
+../Functions/AddDeviceModules/Pages/BleDeviceInfoPage/Model/MKRGBleDeviceInfoModel.h

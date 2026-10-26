@@ -1,0 +1,1 @@
+../Functions/SettingPages/DeviceInfoPage/Controller/MKRGDeviceInfoController.h

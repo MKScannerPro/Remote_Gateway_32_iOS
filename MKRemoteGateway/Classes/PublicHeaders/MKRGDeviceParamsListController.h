@@ -1,0 +1,1 @@
+../Functions/AddDeviceModules/Pages/DeviceParamsListPage/Controller/MKRGDeviceParamsListController.h

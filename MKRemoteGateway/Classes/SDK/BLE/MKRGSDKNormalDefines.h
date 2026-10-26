@@ -38,6 +38,8 @@ typedef NS_ENUM(NSInteger, mk_rg_mqttServerQosMode) {
     mk_rg_mqttQosLevelExactlyOnce,     //Exactly once.Ensuring this semantics will reduce concurrency or increase latency, but level 2 is most appropriate when losing or duplicating messages is unacceptable.
 };
 
+#ifndef MK_RG_FILTERRELATIONSHIP_DEFINED
+#define MK_RG_FILTERRELATIONSHIP_DEFINED
 typedef NS_ENUM(NSInteger, mk_rg_filterRelationship) {
     mk_rg_filterRelationship_null,
     mk_rg_filterRelationship_mac,
@@ -48,6 +50,7 @@ typedef NS_ENUM(NSInteger, mk_rg_filterRelationship) {
     mk_rg_filterRelationship_advNameOrRawData,
     mk_rg_filterRelationship_advNameAndMacData,
 };
+#endif
 
 
 @protocol mk_rg_centralManagerScanDelegate <NSObject>

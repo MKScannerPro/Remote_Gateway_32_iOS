@@ -1,0 +1,1 @@
+../Functions/DeviceListPage/View/MKRGDeviceListCell.h
