@@ -1,1 +1,0 @@
-../Functions/SettingPages/DeviceInfoPage/Model/MKRGDeviceInfoModel.h

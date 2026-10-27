@@ -1,1 +1,0 @@
-../Functions/SettingPages/NormalSettings/CommunicatePage/Controller/MKRGCommunicateController.h

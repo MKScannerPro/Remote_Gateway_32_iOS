@@ -1,1 +1,0 @@
-../DeviceModel/MKRGDeviceModel.h

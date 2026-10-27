@@ -1,1 +1,0 @@
-../SDK/MQTT/Manager/MKRGServerConfigDefines.h

@@ -1,1 +1,0 @@
-../Functions/ManageBleModules/NormalConnectedPage/Controller/MKRGNormalConnectedController.h
