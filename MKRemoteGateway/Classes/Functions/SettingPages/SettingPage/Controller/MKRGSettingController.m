@@ -24,7 +24,9 @@
 #import "MKTableSectionLineHeader.h"
 #import "MKAlertView.h"
 
-#import "MKRGDeviceDatabaseManager.h"
+#import "MKScannerDeviceDatabaseManager.h"
+
+#import "MKRGDeviceModel.h"
 
 #import "MKRGDeviceModeManager.h"
 
@@ -39,7 +41,9 @@
 #import "MKRGResetByButtonController.h"
 #import "MKRGOTAController.h"
 #import "MKRGMqttParamsListController.h"
-#import "MKRGDeviceInfoController.h"
+#import "MKScannerDeviceInfoController.h"
+
+#import "MKRGDeviceInfoModel.h"
 
 #import "MKRGSettingModel.h"
 
@@ -154,7 +158,8 @@ UITableViewDataSource>
     }
     if (indexPath.section == 2 && indexPath.row == 2) {
         //Device information
-        MKRGDeviceInfoController *vc = [[MKRGDeviceInfoController alloc] init];
+        MKRGDeviceInfoModel *model = [[MKRGDeviceInfoModel alloc] init];
+        MKScannerDeviceInfoController *vc = [[MKScannerDeviceInfoController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -278,9 +283,10 @@ UITableViewDataSource>
         return;
     }
     [[MKHudManager share] showHUDWithTitle:@"Save..." inView:self.view isPenetration:NO];
-    [MKRGDeviceDatabaseManager updateLocalName:self.localNameAsciiStr
-                                    macAddress:[MKRGDeviceModeManager shared].macAddress
-                                      sucBlock:^{
+    [MKScannerDeviceDatabaseManager updateLocalName:self.localNameAsciiStr
+                                     macAddress:[MKRGDeviceModeManager shared].macAddress
+                                         config:[MKRGDeviceModel dbConfig]
+                                       sucBlock:^{
         [[MKHudManager share] hide];
         [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_rg_deviceNameChangedNotification"
                                                             object:nil
@@ -289,7 +295,7 @@ UITableViewDataSource>
                                                               @"deviceName":self.localNameAsciiStr
                                                           }];
     }
-                                   failedBlock:^(NSError * _Nonnull error) {
+                                    failedBlock:^(NSError * _Nonnull error) {
         [[MKHudManager share] hide];
         [self.view showCentralToast:error.userInfo[@"errorInfo"]];
     }];
@@ -324,7 +330,9 @@ UITableViewDataSource>
 
 - (void)removeDevice {
     [[MKHudManager share] showHUDWithTitle:@"Delete..." inView:self.view isPenetration:NO];
-    [MKRGDeviceDatabaseManager deleteDeviceWithMacAddress:[MKRGDeviceModeManager shared].macAddress sucBlock:^{
+    [MKScannerDeviceDatabaseManager deleteDeviceWithMacAddress:[MKRGDeviceModeManager shared].macAddress
+                                                    config:[MKRGDeviceModel dbConfig]
+                                                  sucBlock:^{
         [[MKHudManager share] hide];
         [[NSNotificationCenter defaultCenter] postNotificationName:@"mk_rg_deleteDeviceNotification"
                                                             object:nil

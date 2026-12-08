@@ -10,6 +10,8 @@
 
 #import "MKRGDeviceModeManager.h"
 
+@class MKScannerDeviceDBConfig;
+
 NS_ASSUME_NONNULL_BEGIN
 
 typedef NS_ENUM(NSInteger, MKRGDeviceModelState) {
@@ -99,6 +101,11 @@ extern NSString *const MKRGDeviceModelOfflineNotification;
  取消定时器
  */
 - (void)cancel;
+
+/**
+ 数据库配置
+ */
++ (MKScannerDeviceDBConfig *)dbConfig;
 
 @end
 

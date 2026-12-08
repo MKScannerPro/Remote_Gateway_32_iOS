@@ -80,31 +80,8 @@ static NSString *const defaultPubTopic = @"{device_name}/{device_id}/device_to_a
     return @"";
 }
 
-- (void)updateValue:(MKRGServerForDeviceModel *)model {
-    if (!model || ![model isKindOfClass:MKRGServerForDeviceModel.class]) {
-        return;
-    }
-    self.host = model.host;
-    self.port = model.port;
-    self.clientID = model.clientID;
-    self.subscribeTopic = model.subscribeTopic;
-    self.publishTopic = model.publishTopic;
-    self.cleanSession = model.cleanSession;
-    
-    self.qos = model.qos;
-    self.keepAlive = model.keepAlive;
-    self.userName = model.userName;
-    self.password = model.password;
-    self.sslIsOn = model.sslIsOn;
-    self.certificate = model.certificate;
-    self.caFileName = model.caFileName;
-    self.clientKeyName = model.clientKeyName;
-    self.clientCertName = model.clientCertName;
-    self.lwtStatus = model.lwtStatus;
-    self.lwtRetain = model.lwtRetain;
-    self.lwtQos = model.lwtQos;
-    self.lwtTopic = model.lwtTopic;
-    self.lwtPayload = model.lwtPayload;
+- (void)updateValue:(NSDictionary *)json {
+    [self mk_modelSetWithJSON:json];
 }
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {

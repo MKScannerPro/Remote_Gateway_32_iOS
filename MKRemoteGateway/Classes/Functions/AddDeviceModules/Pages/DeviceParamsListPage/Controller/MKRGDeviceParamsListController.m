@@ -32,12 +32,18 @@
 #import "MKRGDeviceMQTTParamsModel.h"
 
 #import "MKRGBleWifiSettingsController.h"
-#import "MKRGServerForDeviceController.h"
+#import "MKScannerBleServerForDeviceController.h"
+
+#import "MKRGServerForDeviceModel.h"
 #import "MKRGBleNetworkSettingsController.h"
-#import "MKRGBleNTPTimezoneController.h"
-#import "MKRGBleScannerFilterController.h"
+#import "MKScannerBleNTPTimezoneController.h"
+#import "MKRGBleNTPTimezoneModel.h"
+#import "MKRGBleScannerFilterModel.h"
+#import "MKScannerBleScannerFilterController.h"
 #import "MKRGBleDeviceInfoController.h"
-#import "MKRGConnectSuccessController.h"
+#import "MKRGConnectSuccessModel.h"
+
+#import "MKScannerConnectSuccessController.h"
 
 static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settings are required,the other settings are optional.";
 
@@ -124,7 +130,18 @@ static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settin
     }
     if (indexPath.section == 0 && indexPath.row == 1) {
         //MQTT settings
-        MKRGServerForDeviceController *vc = [[MKRGServerForDeviceController alloc] init];
+        MKRGServerForDeviceModel *model = [[MKRGServerForDeviceModel alloc] init];
+        MKScannerBleServerForDeviceController *vc = [[MKScannerBleServerForDeviceController alloc] initWithProtocol:model];
+        vc.updateCompleteBlock = ^(BOOL success) {
+            [MKRGDeviceMQTTParamsModel shared].mqttConfig = success;
+            [MKRGDeviceMQTTParamsModel shared].deviceModel.clientID = (success ? model.clientID : @"");
+            [MKRGDeviceMQTTParamsModel shared].deviceModel.deviceName = (success ? model.deviceName : @"");
+            [MKRGDeviceMQTTParamsModel shared].deviceModel.subscribedTopic = (success ? model.subscribeTopic : @"");
+            [MKRGDeviceMQTTParamsModel shared].deviceModel.publishedTopic = (success ? model.publishTopic : @"");
+            [MKRGDeviceMQTTParamsModel shared].deviceModel.macAddress = (success ? model.macAddress : @"");
+            [MKRGDeviceMQTTParamsModel shared].deviceModel.lwtStatus = (success ? model.lwtStatus : NO);
+            [MKRGDeviceMQTTParamsModel shared].deviceModel.lwtTopic = (success ? model.lwtTopic : @"");
+        };
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -136,13 +153,16 @@ static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settin
     }
     if (indexPath.section == 1 && indexPath.row == 1) {
         //NTP & Timezone
-        MKRGBleNTPTimezoneController *vc = [[MKRGBleNTPTimezoneController alloc] init];
+        MKRGBleNTPTimezoneModel *model = [[MKRGBleNTPTimezoneModel alloc] init];
+        MKScannerBleNTPTimezoneController *vc = [[MKScannerBleNTPTimezoneController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 1 && indexPath.row == 2) {
         //Scanner Filter
-        MKRGBleScannerFilterController *vc = [[MKRGBleScannerFilterController alloc] init];
+        MKRGBleScannerFilterModel *model = [[MKRGBleScannerFilterModel alloc] init];
+        model.title = @"Scanner Filter";
+        MKScannerBleScannerFilterController *vc = [[MKScannerBleScannerFilterController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -287,8 +307,9 @@ static NSString *const noteMsg = @"Please note the WIFI settings and MQTT settin
     deviceModel.lwtStatus = [MKRGDeviceMQTTParamsModel shared].deviceModel.lwtStatus;
     deviceModel.lwtTopic = [MKRGDeviceMQTTParamsModel shared].deviceModel.lwtTopic;
         
-    MKRGConnectSuccessController *vc = [[MKRGConnectSuccessController alloc] init];
-    vc.deviceModel = deviceModel;
+    MKRGConnectSuccessModel *model = [[MKRGConnectSuccessModel alloc] init];
+    model.deviceModel = deviceModel;
+    MKScannerConnectSuccessController *vc = [[MKScannerConnectSuccessController alloc] initWithProtocol:model];
     [self.navigationController pushViewController:vc animated:YES];
 }
 

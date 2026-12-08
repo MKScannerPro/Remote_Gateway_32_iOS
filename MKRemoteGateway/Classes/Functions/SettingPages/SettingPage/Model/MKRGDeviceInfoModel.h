@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKScannerDeviceInfoProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKRGDeviceInfoModel : NSObject
+@interface MKRGDeviceInfoModel : NSObject<MKScannerDeviceInfoProtocol>
 
 @property (nonatomic, copy)NSString *deviceName;
 
@@ -27,8 +29,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy)NSString *wifiStaMac;
 
 @property (nonatomic, copy)NSString *btMac;
-
-- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
 @end
 

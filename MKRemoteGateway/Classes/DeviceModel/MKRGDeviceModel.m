@@ -8,6 +8,8 @@
 
 #import "MKRGDeviceModel.h"
 
+#import "MKScannerDeviceDBConfig.h"
+
 #import "MKMacroDefines.h"
 
 #import "MKRGMQTTDataManager.h"
@@ -98,6 +100,18 @@ NSString *const MKRGDeviceModelOfflineNotification = @"MKRGDeviceModelOfflineNot
         return [MKRGMQTTDataManager shared].serverParams.subscribeTopic;
     }
     return self.publishedTopic;
+}
+
++ (MKScannerDeviceDBConfig *)dbConfig {
+    static MKScannerDeviceDBConfig *config = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        config = [MKScannerDeviceDBConfig configWithDBName:@"RGDeviceDB"
+                                                tableName:@"RGDeviceTable"
+                                              deviceClass:[MKRGDeviceModel class]
+                                             extraColumns:@[@"lwtStatus", @"lwtTopic"]];
+    });
+    return config;
 }
 
 @end

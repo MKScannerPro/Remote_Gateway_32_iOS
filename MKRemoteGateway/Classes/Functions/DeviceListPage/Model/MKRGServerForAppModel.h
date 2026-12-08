@@ -1,5 +1,5 @@
 //
-//  MKRGServerForDeviceModel.h
+//  MKRGServerForAppModel.h
 //  MKRemoteGateway_Example
 //
 //  Created by aa on 2023/2/7.
@@ -8,11 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
-#import "MKRGExcelProtocol.h"
+#import "MKScannerServerForAppProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKRGServerForDeviceModel : NSObject<MKRGExcelDeviceProtocol>
+@interface MKRGServerForAppModel : NSObject<MKScannerServerForAppProtocol>
 
 @property (nonatomic, copy)NSString *host;
 
@@ -41,33 +41,18 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, copy)NSString *caFileName;
 
-@property (nonatomic, copy)NSString *clientKeyName;
+/// P12证书
+@property (nonatomic, copy)NSString *clientFileName;
 
-@property (nonatomic, copy)NSString *clientCertName;
+/// 清除所有参数
+- (void)clearAllParams;
 
-@property (nonatomic, assign)BOOL lwtStatus;
-
-@property (nonatomic, assign)BOOL lwtRetain;
-
-@property (nonatomic, assign)NSInteger lwtQos;
-
-@property (nonatomic, copy)NSString *lwtTopic;
-
-@property (nonatomic, copy)NSString *lwtPayload;
-
-@property (nonatomic, copy)NSString *macAddress;
-
-@property (nonatomic, copy)NSString *deviceName;
-
+/// 校验参数，如果有问题则提示具体问题，如果参数全部校验通过则返回空
 - (NSString *)checkParams;
 
 /// 更新数据
 /// @param model 数据源
-- (void)updateValue:(MKRGServerForDeviceModel *)model;
-
-- (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
-
-- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
+- (void)updateValue:(NSDictionary *)json;
 
 @end
 

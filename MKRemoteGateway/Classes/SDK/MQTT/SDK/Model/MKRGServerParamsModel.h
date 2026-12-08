@@ -8,11 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
-#import "MKRGServerConfigDefines.h"
+#import "MKScannerServerConfigDefines.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKRGServerParamsModel : NSObject<MKRGServerParamsProtocol>
+@interface MKRGServerParamsModel : NSObject<MKScannerServerParamsManagerProtocol>
 
 /// 1-64 Characters
 @property (nonatomic, copy)NSString *host;
@@ -63,7 +63,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 将参数保存到本地，下次启动通过该参数连接服务器
 /// @param protocol protocol
-- (BOOL)saveServerParams:(id <MKRGServerParamsProtocol>)protocol;
+- (BOOL)saveServerParams:(id <MKScannerServerParamsProtocol>)protocol;
 
 /**
  清除本地记录的设置信息

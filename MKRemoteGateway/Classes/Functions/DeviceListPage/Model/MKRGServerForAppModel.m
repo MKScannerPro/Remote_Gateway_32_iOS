@@ -11,6 +11,8 @@
 #import "MKMacroDefines.h"
 #import "NSString+MKAdd.h"
 
+#import "NSObject+MKModel.h"
+
 #import "MKRGMQTTDataManager.h"
 
 @implementation MKRGServerForAppModel
@@ -84,7 +86,8 @@
     return @"";
 }
 
-- (void)updateValue:(MKRGServerForAppModel *)model {
+- (void)updateValue:(NSDictionary *)json {
+    MKRGServerForAppModel *model = [MKRGServerForAppModel mk_modelWithJSON:json];
     if (!model || ![model isKindOfClass:MKRGServerForAppModel.class]) {
         return;
     }
@@ -101,6 +104,32 @@
     self.password = model.password;
     self.sslIsOn = model.sslIsOn;
     self.certificate = model.certificate;
+}
+
+#pragma mark - MKScannerServerForAppProtocol
+- (void)saveServerParamsAndConnect {
+    [[MKRGMQTTDataManager shared] saveServerParams:self];
+    [[MKRGMQTTDataManager shared] connect];
+}
+
+- (void)disconnectServer {
+    [[MKRGMQTTDataManager shared] disconnect];
+}
+
+- (MKScannerMQTTSessionManagerState)sessionState {
+    return (MKScannerMQTTSessionManagerState)[MKRGMQTTDataManager shared].state;
+}
+
+- (NSString *)sessionStateChangedNotificationName {
+    return MKRGMQTTSessionManagerStateChangedNotification;
+}
+
+- (NSString *)needReloadTopicsNotificationName {
+    return @"mk_rg_needReloadTopicsNotification";
+}
+
+- (NSString *)connectFailedNotificationName {
+    return @"MKRGMQTTServerConnectFailedNotification";
 }
 
 #pragma mark - private method

@@ -8,9 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKScannerBleNTPTimezoneProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKRGBleNTPTimezoneModel : NSObject
+@interface MKRGBleNTPTimezoneModel : NSObject <MKScannerBleNTPTimezoneProtocol>
 
 /// 0-64 Characters
 @property (nonatomic, copy)NSString *ntpHost;

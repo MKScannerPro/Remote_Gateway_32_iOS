@@ -8,9 +8,14 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKScannerBleScannerFilterProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKRGBleScannerFilterModel : NSObject
+@interface MKRGBleScannerFilterModel : NSObject<MKScannerBleScannerFilterProtocol>
+
+/// 当前页面的title
+@property (nonatomic, copy)NSString *title;
 
 @property (nonatomic, assign)NSInteger rssi;
 
@@ -19,6 +24,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 0~20 Characters
 @property (nonatomic, copy)NSString *advName;
+
+/// 只有新版本的才支持Report Interval
+@property (nonatomic, assign)BOOL supportInterval;
+
+/// 0s~86400s
+@property (nonatomic, copy)NSString *interval;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
