@@ -42,9 +42,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 + (void)sharedDealloc;
 
-/// 当前设备的deviceID
-- (NSString *)deviceID;
-
 /// 当前设备的mac地址
 - (NSString *)macAddress;
 

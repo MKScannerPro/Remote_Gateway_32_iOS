@@ -32,6 +32,9 @@ extern NSString *const MKRGDeviceModelOfflineNotification;
 
 @interface MKRGDeviceModel : NSObject<MKRGDeviceModeManagerDataProtocol>
 
+/// 本地名字
+@property (nonatomic, copy)NSString *localName;
+
 /// 设备类型
 @property (nonatomic, copy)NSString *deviceType;
 
